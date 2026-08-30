@@ -6,6 +6,11 @@ export class PrismaTestHelper {
     constructor(private readonly prisma: PrismaService) { }
 
     async cleanDatabase() {
+        const databaseUrl = process.env.DATABASE_URL || '';
+        if (!databaseUrl.includes('_test')) {
+            throw new Error('Refusing to clean a database that is not explicitly named as a test database');
+        }
+
         console.log('Cleaning database...');
         const tablenames = await this.prisma.$queryRaw<
             Array<{ tablename: string }>
@@ -18,12 +23,8 @@ export class PrismaTestHelper {
             .join(', ');
 
         if (tables.length > 0) {
-            try {
-                await this.prisma.$executeRawUnsafe(`TRUNCATE TABLE ${tables} CASCADE;`);
-                console.log('Database cleaned.');
-            } catch (error) {
-                console.log({ error });
-            }
+            await this.prisma.$executeRawUnsafe(`TRUNCATE TABLE ${tables} CASCADE;`);
+            console.log('Database cleaned.');
         } else {
             console.log('No tables to clean.');
         }
