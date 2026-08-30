@@ -3,10 +3,9 @@ import { PrismaService } from '../prisma.service';
 
 @Injectable()
 export class PrismaTestHelper {
-    constructor(private readonly prisma: PrismaService) { }
+    constructor(private readonly prisma: PrismaService) {}
 
     async cleanDatabase() {
-        console.log('Cleaning database...');
         const tablenames = await this.prisma.$queryRaw<
             Array<{ tablename: string }>
         >`SELECT tablename FROM pg_tables WHERE schemaname='public'`;
@@ -18,14 +17,9 @@ export class PrismaTestHelper {
             .join(', ');
 
         if (tables.length > 0) {
-            try {
-                await this.prisma.$executeRawUnsafe(`TRUNCATE TABLE ${tables} CASCADE;`);
-                console.log('Database cleaned.');
-            } catch (error) {
-                console.log({ error });
-            }
-        } else {
-            console.log('No tables to clean.');
+            await this.prisma.$executeRawUnsafe(
+                `TRUNCATE TABLE ${tables} CASCADE;`,
+            );
         }
     }
 }

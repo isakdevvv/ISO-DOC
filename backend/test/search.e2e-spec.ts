@@ -6,7 +6,7 @@ import { AppModule } from './../src/app.module';
 describe('SearchController (e2e)', () => {
     let app: INestApplication;
 
-    beforeEach(async () => {
+    beforeAll(async () => {
         const moduleFixture: TestingModule = await Test.createTestingModule({
             imports: [AppModule],
         }).compile();
@@ -16,7 +16,9 @@ describe('SearchController (e2e)', () => {
     });
 
     afterAll(async () => {
-        await app.close();
+        if (app) {
+            await app.close();
+        }
     });
 
     it('/search (GET) - should return empty results for empty query', () => {

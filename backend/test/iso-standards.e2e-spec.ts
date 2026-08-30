@@ -11,7 +11,6 @@ import { IsoIngestionService } from '../src/modules/iso-standards/services/iso-i
 
 describe('IsoStandardsController (e2e)', () => {
     let app: INestApplication;
-    let prismaService: PrismaService;
     let prismaTestHelper: PrismaTestHelper;
 
     beforeAll(async () => {
@@ -27,18 +26,19 @@ describe('IsoStandardsController (e2e)', () => {
             .compile();
 
         app = moduleFixture.createNestApplication();
-        prismaService = app.get<PrismaService>(PrismaService);
         prismaTestHelper = app.get<PrismaTestHelper>(PrismaTestHelper);
 
         await app.init();
     });
 
     beforeEach(async () => {
-        // await prismaTestHelper.cleanDatabase();
+        await prismaTestHelper.cleanDatabase();
     });
 
     afterAll(async () => {
-        await app.close();
+        if (app) {
+            await app.close();
+        }
     });
 
     it('/iso-standards (GET) should return empty array initially', () => {
