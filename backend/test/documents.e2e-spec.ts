@@ -33,7 +33,7 @@ describe('DocumentsController (e2e)', () => {
     });
 
     beforeEach(async () => {
-        // await prismaTestHelper.cleanDatabase(); // Skip clean to avoid locks if any
+        await prismaTestHelper.cleanDatabase();
     });
 
     afterAll(async () => {

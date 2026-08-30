@@ -34,7 +34,7 @@ describe('IsoStandardsController (e2e)', () => {
     });
 
     beforeEach(async () => {
-        // await prismaTestHelper.cleanDatabase();
+        await prismaTestHelper.cleanDatabase();
     });
 
     afterAll(async () => {
